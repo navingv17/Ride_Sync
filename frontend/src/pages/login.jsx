@@ -1,6 +1,4 @@
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { data, Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import car from "../assets/car.jpg"
 function Login(){
@@ -21,7 +19,7 @@ function Login(){
         else{
             alert("INVALID CREDENTIALS!")
         }
-}    
+    }    
     function handleChange(e){
         setLogindata({
             ...logindata,[e.target.name]:e.target.value
@@ -36,8 +34,10 @@ function Login(){
           <br></br><div className="flex flex-col items-center space-y-5 border border-gray-300 rounded-lg p-4 w-fit mx-auto bg-gray-50">           
             <div>Email :  <input  name="email" className="border border-gray-300 rounded-md px-3 py-2 focus:outline-2 focus:outline-offset-2 focus:outline-blue-600"
             type="email" placeholder="Enter email id" onChange={handleChange}/></div>
+            
             <div>Passsword :  <input name="password"className="border border-gray-300 rounded-md px-3 py-2 focus:outline-2 focus:outline-offset-2 focus:outline-blue-600"
             type="password" placeholder="Enter password" onChange={handleChange}/></div>
+            
             <button className="bg-blue-600 text-white font-medium px-4 py-2 rounded-lg shadow-sm hover:bg-blue-700 active:bg-blue-800  transition-colors cursor-pointer" 
             type="Submit">Login</button>
             </div>
