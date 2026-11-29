@@ -1,6 +1,6 @@
 function Publish() {
     return ( 
-        <div className="text-2xl">Publish</div>
+        <div className="text-2xl">Publishh</div>
      );
 }
 
