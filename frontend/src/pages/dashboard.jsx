@@ -18,7 +18,7 @@ function Dashboard() {
         <img src={header} alt="image" className=' mx-auto w-1/' />       
         <nav className="bg-slate-800 text-white ">
         <div className="flex justify-center gap-8">
-            <Link to="home">HOME</Link>
+            <Link to="home">HOMEE</Link>
             <Link to="search">SEARCH</Link>
             <Link to="publish">PUBLISH</Link>
             <Link to="settings">SETTINGS</Link>
