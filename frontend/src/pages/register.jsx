@@ -3,6 +3,7 @@ import { registerSchema } from "../components/formSchema/registerSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate, Link } from "react-router-dom";
 import car from "../assets/car.jpg"
+import API from "../components/api"
 function Register() {
     const navigate=useNavigate();
 
@@ -10,17 +11,28 @@ function Register() {
         resolver:zodResolver(registerSchema)
     })
 
-    function onSubmit1(data){
+    const onSubmit=async(data)=>{
     console.log(data)
-    alert("Successfully registered")
-    navigate("/login",{state:data})
+    try{
+        const response=await API.post("/api/users/register",data)
+        if(response.data.success===true){
+            alert("Registered Successfully")
+            navigate("/login",{state:data})
+        }
+        else{
+            alert("Registration failed")
+        }
+    }catch(error){
+        console.log(error.message)
+    }
+    
     }    
     return ( 
         <div>
         <div className='text-white bg-linear-to-r from-amber-500 to-pink-500 text-2xl font-bold flex justify-center'>Welcome to RideSync!</div>
         <br></br>
         <img src={car} alt="A clear description of the image" className=' mx-auto w-1/' /><br></br>  
-        <form onSubmit={handleSubmit(onSubmit1)}><div className="flex flex-col items-center space-y-7 border border-gray-300 rounded-lg p-4 w-80 mx-auto bg-gray-50">
+        <form onSubmit={handleSubmit(onSubmit)}><div className="flex flex-col items-center space-y-7 border border-gray-300 rounded-lg p-4 w-80 mx-auto bg-gray-50">
             <label htmlFor="name" >Name :    <input id="name"className="border border-gray-300 rounded-md px-3 py-2 focus:outline-2 focus:outline-offset-2 focus:outline-blue-600"
             type="text" placeholder="Enter your name" {...register("name")}/>
             <p className="text-red-600 mt-1">{errors.name?.message}</p></label>

@@ -1,6 +1,8 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import car from "../assets/car.jpg"
+import API from "../components/api"
+
 function Login(){
     const location=useLocation();
       const [logindata,setLogindata]=useState({
@@ -8,26 +10,26 @@ function Login(){
         password:""
     })
     const navigate=useNavigate();
-    function onSubmit(e){
-        e.preventDefault()
-        const userdata=location.state  
-        console.log(userdata)
-        console.log(logindata)       
-        if(userdata.email===logindata.email && userdata.password===logindata.password){  
-        alert("LOGIN SUCCESSFUL!")
-        navigate("/dashboard/home",{state:logindata})}
-        else{
-            alert("INVALID CREDENTIALS!")
-        }
-    }    
     function handleChange(e){
         setLogindata({
             ...logindata,[e.target.name]:e.target.value
         });
     }
+    const onSubmit=async(e)=>{
+        e.preventDefault()
+        try{
+        const response=await API.post("/api/users/login",logindata)
+        if(response.data.success===true){
+            alert("LOGIN SUCCESSFUL!")
+            navigate("/dashboard/home",{state:logindata})}
+        }
+        catch(error){
+            alert("INVALID CREDENTIALS!")
+        }
+    }    
     return ( 
         <div>
-        <div className='text-white bg-gradient-to-r from-amber-500 to-pink-500 text-2xl font-bold flex justify-center'>Welcome to RideSync!</div>
+        <div className='text-white bg-linear-to-r from-amber-500 to-pink-500 text-2xl font-bold flex justify-center'>Welcome to RideSync!</div>
         <br></br>
         <img src={car} alt="A clear description of the image" className='block mx-auto w-1/' /><br></br>   
         <form onSubmit={onSubmit}>
