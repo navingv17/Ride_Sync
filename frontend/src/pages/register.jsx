@@ -5,11 +5,10 @@ import { useNavigate, Link } from "react-router-dom";
 import car from "../assets/car.jpg"
 import API from "../components/api"
 function Register() {
-    const navigate=useNavigate();
-
     const {register,handleSubmit,formState:{errors}}=useForm({
         resolver:zodResolver(registerSchema)
     })
+    const navigate=useNavigate();
 
     const onSubmit=async(data)=>{
     console.log(data)
@@ -20,12 +19,12 @@ function Register() {
             navigate("/login",{state:data})
         }
         else{
+            
             alert("Registration failed")
         }
     }catch(error){
-        console.log(error.message)
+        alert(error.response?.data?.message)
     }
-    
     }    
     return ( 
         <div>

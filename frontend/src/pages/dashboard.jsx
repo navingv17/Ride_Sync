@@ -25,7 +25,7 @@ function Dashboard() {
         </div>
         </nav>
         <Outlet/>
-        <button onClick={()=>checkendpoint()}>API</button>
+        {/* <button onClick={()=>checkendpoint()}>API</button> */}
         {/*<div className="flex flex-col justify-center items-center">
         <button className="bg-blue-600 text-white font-medium px-40 py-2 rounded-lg shadow-sm hover:bg-blue-700 active:bg-blue-800  transition-colors cursor-pointer" 
             onClick={display}>Displayy</button> </div>*/}
