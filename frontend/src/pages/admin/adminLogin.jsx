@@ -13,18 +13,22 @@ function AdminLogin() {
         e.preventDefault();
 
         try {
-            const res = await API.post("/api/admin/login", { email, password });
-
-            const data = await res.data;
-
-            localStorage.setItem("adminToken", data.token);
-
-            navigate("/admin/userdetails");
-
-        } catch (error) {
-            alert(error.message);
+            const res = await API.post("/api/admin/adminLogin", { email, password });
+            if(res.data.success===true){
+            const token=localStorage.setItem("adminToken",  res.data.token);
+            console.log(token)
+            const decode=jwtDecode(response.data.token)
+            if(decode.role==="admin"){
+                alert("login success")
+                navigate("/admin/userdetails");
+            }
+            else{
+                alert("not an admin")
+            }    
+        }} catch (error) {
+            alert(error.res?.data?.message);
         }
-    };
+      };
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gray-100">
@@ -36,28 +40,14 @@ function AdminLogin() {
                     Admin Login
                 </h2>
 
-                <input
-                    type="email"
-                    placeholder="Admin Email"
-                    className="w-full border p-3 rounded mb-4"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                />
+                <input type="email"placeholder="Admin Email"
+                className="w-full border p-3 rounded mb-4"value={email}onChange={(e) => setEmail(e.target.value)}required />
 
-                <input
-                    type="password"
-                    placeholder="Password"
-                    className="w-full border p-3 rounded mb-4"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                />
+                <input type="password" placeholder="Password"
+                       className="w-full border p-3 rounded mb-4"value={password}onChange={(e) => setPassword(e.target.value)}required />
 
-                <button
-                    type="submit"
-                    className="w-full bg-blue-600 text-white p-3 rounded hover:bg-blue-700"
-                >
+                <button type="submit"
+                    className="w-full bg-blue-600 text-white p-3 rounded hover:bg-blue-700">
                     Login
                 </button>
 

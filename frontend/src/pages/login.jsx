@@ -2,14 +2,15 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import car from "../assets/car.jpg"
 import API from "../components/api"
+import {jwtDecode} from "jwt-decode"
 
 function Login(){
     const location=useLocation();
+    const navigate=useNavigate();
       const [logindata,setLogindata]=useState({
         email:"",
         password:""
     })
-    const navigate=useNavigate();
     function handleChange(e){
         setLogindata({
             ...logindata,[e.target.name]:e.target.value
@@ -19,6 +20,7 @@ function Login(){
         e.preventDefault()
         try{
         const response=await API.post("/api/users/login",logindata)
+        
         if(response.data.success===true){
             alert("LOGIN SUCCESSFUL!")
             navigate("/dashboard/home",{state:logindata})}

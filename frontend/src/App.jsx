@@ -14,7 +14,7 @@ function App() {
   <div>
   <BrowserRouter>
   <Routes>
-    <Route path="admin" element={<AdminLogin/>}/>
+    <Route path="admin/adminLogin" element={<AdminLogin/>}/>
     <Route path="admin/userDetails" element={<UserDetails/>}/>
     <Route path="login" element={<Login/>}/>
     <Route path="register" element={<Register/>}/>

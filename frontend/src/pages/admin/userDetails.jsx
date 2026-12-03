@@ -8,34 +8,26 @@ function UserDetails() {
     const navigate = useNavigate();
 
     useEffect(() => {
-
         const fetchUsers = async () => {
-
             const token = localStorage.getItem("adminToken");
-
             if (!token) {
                 navigate("/admin/login");
                 return;
             }
-
             try {
                 const res = await API.get("/api/admin/users", {
                 headers: {
-                    Authorization: `Bearer ${localStorage.getItem("adminToken")}`
+                    Authorization: `Bearer ${token}`
                 }
         });
-
                 const data = await res.data;
                 setUsers(data);
-
             } catch (error) {
                 console.log(error);
             }
         };
-
         fetchUsers();
-
-    }, [navigate]);
+    }, []);
 
     return (
         <div className="p-8">
