@@ -1,31 +1,28 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import API from "../../components/api";
 
 function UserDetails() {
-
     const [users, setUsers] = useState([]);
-    const navigate = useNavigate();
 
     useEffect(() => {
-        const fetchUsers = async () => {
-            const token = localStorage.getItem("adminToken");
+    const fetchUsers = async () => { 
+        try {
+            const token = localStorage.getItem("token");
             if (!token) {
-                navigate("/admin/login");
-                return;
+            console.log("Token not found. Please login.");
             }
-            try {
-                const res = await API.get("/api/admin/users", {
-                headers: {
-                    Authorization: `Bearer ${token}`
-                }
-        });
-                const data = await res.data;
-                setUsers(data);
-            } catch (error) {
-                console.log(error);
+            const res = await API.get("/api/users/getusers", {
+            headers: {
+                Authorization: `Bearer ${token}`
             }
-        };
+            });
+        if(res.data.success){ setUsers(res.data.data) }
+        else{ console.log("No data")}
+        }
+        catch (error) {
+            console.log(error.message);
+        }
+        }
         fetchUsers();
     }, []);
 

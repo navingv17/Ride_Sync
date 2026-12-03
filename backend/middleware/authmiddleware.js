@@ -12,7 +12,6 @@ const authMiddleware = async (req, res, next) => {
         }
         
         const token = authheader.split(" ")[1];
-
         if (!token) {
             return res.status(401).json({ 
                 success:false,
@@ -21,16 +20,24 @@ const authMiddleware = async (req, res, next) => {
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
         const user = await User.findById(decoded.id).select("_id role");
         if (!user) {
-            return res.status(401).json({
+            return res.status(400).json({
                 success:false, 
                 message: "User not found" });
         }
-        req.user = user;
+        req.user ={
+            id:user._id,
+            role:user.role
+        }
         next();
     } catch (error) {
-        res.status(401).json({ 
+        if(error.name ==="TokenExpiredError" || error.name === "JsonWebTokenError"){
+            return res.status(401).json({
+                success: false,
+                message: "Invalid or Expired Toked"
+            })}
+        res.status(500).json({ 
             success:false,
-            message: "Invalid token" });
+            message: "Authentication failed" });
     }
 };
 module.exports = authMiddleware;

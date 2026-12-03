@@ -19,14 +19,22 @@ function Login(){
     const onSubmit=async(e)=>{
         e.preventDefault()
         try{
-        const response=await API.post("/api/users/login",logindata)
-        
-        if(response.data.success===true){
-            alert("LOGIN SUCCESSFUL!")
-            navigate("/dashboard/home",{state:logindata})}
+        const res= await API.post("/api/auth/login",logindata)
+        if(res.data.success===true){
+        localStorage.setItem("token", res.data.token)  
+        console.log("Token stored:", localStorage.getItem("token"));
+        const decode=jwtDecode(res.data.token)
+        if(decode.role==="admin"){ 
+          alert("Login success!")
+            navigate("/admin/userdetails",{state:res.data.message})}
+            else{
+              alert("Login success!")
+            navigate("/dashboard",{state:res.data.message})
+            }
+        }
         }
         catch(error){
-            alert("INVALID CREDENTIALS!")
+            alert(error.res?.data?.message)
         }
     }    
     return ( 

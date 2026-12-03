@@ -1,0 +1,91 @@
+const User = require("../models/user")
+const bcrypt=require("bcrypt")
+const jwt=require("jsonwebtoken")
+const dotenv=require("dotenv")
+dotenv.config()
+
+const registerUser=async(req, res)=>{
+    try{
+        const {name,email,password}=req.body
+        const existinguser=await User.findOne({email})
+        if(existinguser){
+            return res.status(409).json({
+                success:false,
+                message:"Entered user already exists!",
+                exist:true,
+                data:email
+            })
+        }
+        const hashedpassword=await bcrypt.hash(password,10)
+        const data=new User({
+            name,
+            email,
+            password:hashedpassword,
+            
+        })
+
+        await data.save()
+        res.status(200).json({
+            success:true,
+            message:"Data stored successfully",
+            data: data
+        })
+    }
+    catch(error){
+        if(error.message==="Validation error"){
+            return res.status(409).json({
+            success:false,
+            message:error.message
+        })}
+        if(error.code===11000){
+            return res.status(400).json({
+                success:false,
+                message:"Email already exists",
+            })
+        }
+        next(error)
+    }
+}
+
+const loginUser=async(req,res)=>{
+    try{
+    const {email,password}=req.body;
+    const user=await User.findOne({email});    
+    
+    if(!user){
+        return res.status(400).json({
+            success:false,
+            message:"Incorrect email"
+        })
+    }
+    const isLogin= await bcrypt.compare(password,user.password)
+    if(!isLogin){
+        return res.status(400).json({
+            success:false,
+            message:"Incorrect password"    
+        })
+    }
+    const token=jwt.sign(
+        {
+            id:user._id,
+            role:user.role
+        },
+        process.env.JWT_SECRET,{
+            expiresIn : "1d"
+        })
+    console.log(token)
+     res.status(200).json({
+        success:true,
+        message:"login success",
+        token:token,
+        user:{
+            id:user._id,
+            name:user.name,
+            email:user.email,
+        }    
+    })}
+    catch(error){
+    next(error)
+}
+}
+module.exports={registerUser,loginUser}
