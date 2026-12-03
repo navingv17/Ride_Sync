@@ -1,4 +1,7 @@
 const Ride = require("../models/ride")
+const jwt=require("jsonwebtoken")
+const dotenv=require("dotenv")
+dotenv.config()
 const publishRide = async (req, res) => {
     try {
         const {driverName,from,to,date,departureTime,
@@ -16,7 +19,7 @@ const publishRide = async (req, res) => {
         })
 
         await ride.save()
-        res.status(201).json({
+        res.status(200).json({
             success: true,
             message: "Ride published successfully",
             ride: ride
@@ -33,6 +36,12 @@ const publishRide = async (req, res) => {
 const getRides = async (req, res) => {
     try {
         const rides = await Ride.find().sort({ date: 1 })
+        const token=jwt.sign({
+            id:rides._id,
+            role:"user"
+        },process.env.JWT_SECRET,{
+            expiresIn:process.env.JWT_EXPIRES
+        })
         res.status(200).json({
             success: true,
             rides: rides

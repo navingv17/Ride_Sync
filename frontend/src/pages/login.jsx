@@ -29,7 +29,7 @@ function Login(){
     }    
     return ( 
         <div>
-        <div className='text-white bg-linear-to-r from-amber-500 to-pink-500 text-2xl font-bold flex justify-center'>Welcome to RideSync!</div>
+        <div className='text-white bg-linear-to-r from-yellow-500 via-orange-500 to-red-500 text-2xl font-bold flex justify-center'>Welcome to RideSync!</div>
         <br></br>
         <img src={car} alt="A clear description of the image" className='block mx-auto w-1/' /><br></br>   
         <form onSubmit={onSubmit}>

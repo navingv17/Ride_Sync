@@ -28,7 +28,7 @@ function Register() {
     }    
     return ( 
         <div>
-        <div className='text-white bg-linear-to-r from-amber-500 to-pink-500 text-2xl font-bold flex justify-center'>Welcome to RideSync!</div>
+        <div className='text-white bg-linear-to-r from-yellow-500 via-orange-500 to-red-500 text-2xl font-bold flex justify-center'>Welcome to RideSync!</div>
         <br></br>
         <img src={car} alt="A clear description of the image" className=' mx-auto w-1/' /><br></br>  
         <form onSubmit={handleSubmit(onSubmit)}><div className="flex flex-col items-center space-y-7 border border-gray-300 rounded-lg p-4 w-80 mx-auto bg-gray-50">
