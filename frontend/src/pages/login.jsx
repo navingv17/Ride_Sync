@@ -54,7 +54,7 @@ function Login(){
             type="Submit">Login</button>
             </div>
         </form><br></br>
-        <p className="text-center">Don't have an account?<Link className="text-blue-700"to="/register">Register</Link></p>
+        <p className="text-center">Don't have an accountt?<Link className="text-blue-700"to="/register">Register</Link></p>
         </div>
      );
 }
