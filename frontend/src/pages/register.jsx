@@ -16,7 +16,7 @@ function Register() {
         const response=await API.post("/api/auth/register",data)
         if(response.data.success===true){
             alert("Registered Successfully")
-            navigate("/login",{state:data})
+            navigate("/",{state:data})
         }
         else{
             
@@ -47,7 +47,7 @@ function Register() {
             <button className="bg-blue-600 text-white font-medium px-4 py-2 rounded-lg shadow-sm hover:bg-blue-700 active:bg-blue-800  transition-colors cursor-pointer" 
             type="submit">Register</button></div>
         </form><br></br>
-        <p className="text-center">Already have an account?  <Link className="text-blue-700" to="/login">Login</Link></p>
+        <p className="text-center">Already have an account?  <Link className="text-blue-700" to="/">Login</Link></p>
         </div>
      );
     }
