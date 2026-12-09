@@ -12,7 +12,7 @@ const authRoutes = require("./routes/authRoutes")
 const limiter = require("./middleware/ratelimitingmiddleware")
 
 const app=express()
-const allowedorigins=["http://localhost:5173","http://localhost:5174"]
+const allowedorigins=["http://localhost:5173","https://ride-sync-mc2h.vercel.app"]
 const corsOptions={
     origin:function(origin,callback){
         if(!origin){
